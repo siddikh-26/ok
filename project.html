@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Fan Control</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    #fan-status {
+      font-size: 24px;
+      margin-top: 20px;
+    }
+    .on {
+      color: green;
+    }
+    .off {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>Automatic Fan Controller</h1>
+  <p>Current Temperature: <span id="temperature">--</span> °C</p>
+  <p id="fan-status" class="off">Fan is OFF</p>
+
+  <script>
+    // Simulated temperature reading (replace this with real sensor input via API/WebSocket)
+    function getSimulatedTemperature() {
+      return Math.floor(Math.random() * 50); // Random temp between 0°C - 49°C
+    }
+
+    function updateFanStatus() {
+      const temp = getSimulatedTemperature();
+      document.getElementById("temperature").textContent = temp;
+
+      const fanStatus = document.getElementById("fan-status");
+      if (temp >= 30) {
+        fanStatus.textContent = "Fan is ON";
+        fanStatus.className = "on";
+        // Here you'd send a signal to backend or device to turn ON the fan
+      } else {
+        fanStatus.textContent = "Fan is OFF";
+        fanStatus.className = "off";
+        // Here you'd send a signal to turn OFF the fan
+      }
+    }
+
+    // Update every 3 seconds
+    setInterval(updateFanStatus, 3000);
+
+    // Initial update
+    updateFanStatus();
+  </script>
+</body>
+</html>
